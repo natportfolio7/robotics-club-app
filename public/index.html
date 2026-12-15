@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f5ff">
+  <meta name="description" content="แบบฟอร์มสมัครชมรม HRN Robotics โรงเรียนมหาไถ่ศึกษาภาคตะวันออกเฉียงเหนือ">
+  <title>สมัครชมรมหุ่นยนต์ | HRN Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> HRN ROBOTICS · 2027</div>
+        <h1>มาสร้างหุ่นยนต์<br><span>ไปด้วยกัน!</span></h1>
+        <p>แบบฟอร์มสมัครชมรมหุ่นยนต์ โรงเรียนมหาไถ่ศึกษาภาคตะวันออกเฉียงเหนือ</p>
+      </div>
+      <div class="bot" aria-hidden="true"><div class="antenna"></div><div class="bot-head"><i></i><i></i></div><div class="bot-body">⚙</div><div class="bot-legs"><b></b><b></b></div><span class="bot-star">✦</span></div>
+      <div class="hero-wave"></div>
+    </header>
+
+    <section class="notice-card" aria-label="รายละเอียดการสมัคร">
+      <div class="notice-top"><span class="tag">เปิดรับสมัครแล้ว</span><span class="date">ถึง 18 ธันวาคม 2569</span></div>
+      <div class="notice-bottom"><strong>สัมภาษณ์ 21 ธันวาคม 2569</strong><span>10:10–12:00 น.</span></div>
+    </section>
+
+    <section class="rules-grid">
+      <article class="info-card rules-card"><h2><span>01</span> คุณสมบัติทั่วไป</h2>
+        <ul><li>นักเรียนชั้น ม.1–ม.5 ของโรงเรียนมหาไถ่ศึกษาภาคตะวันออกเฉียงเหนือ</li><li>สนใจหุ่นยนต์ การเขียนโค้ด วิศวกรรม หรือการแก้ปัญหาเชิงสร้างสรรค์ และพร้อมเรียนรู้สิ่งใหม่</li><li>ตรงต่อเวลา รักษาอุปกรณ์และพื้นที่ฝึกซ้อม และจัดเวลาเรียนควบคู่กิจกรรมได้</li><li>ทำงานร่วมกับเพื่อนและครู รับฟังความคิดเห็น และช่วยกันแก้ปัญหา</li></ul>
+      </article>
+      <article class="info-card skill-card"><h2><span>02</span> ทักษะที่จะได้ฝึก</h2><ul><li>ตรรกะและการเขียนโค้ด</li><li>ฮาร์ดแวร์และวงจร</li><li>การออกแบบและสื่อสารผลงาน</li></ul></article>
+      <article class="info-card selection-card"><h2><span>03</span> การคัดเลือก</h2><p>ใช้การสอบปฏิบัติสั้น ๆ เช่น ต่อวงจรพื้นฐาน แก้โจทย์ตรรกะหรือโค้ด ร่วมกับการสัมภาษณ์เพื่อดูทัศนคติและความพร้อมด้านเวลา</p><small>สมัครได้ตามความถนัด</small></article>
+    </section>
+
+    <section class="form-card" id="form-card">
+      <div class="form-heading"><div><div class="eyebrow dark">ใบสมัครออนไลน์</div><h2>กรอกข้อมูลผู้สมัคร</h2></div><div class="form-icon">✎</div></div>
+      <form id="application-form">
+        <fieldset><legend><span class="legend-dot">A</span> ข้อมูลนักเรียน</legend>
+          <div class="field-grid"><label>ชื่อ <b>*</b><input name="studentFirstName" autocomplete="given-name" required placeholder="เช่น กัญพัทร"></label><label>นามสกุล <b>*</b><input name="studentLastName" autocomplete="family-name" required placeholder="เช่น ใจเพียร"></label>
+            <label>เบอร์โทรศัพท์ <b>*</b><input name="studentPhone" inputmode="tel" autocomplete="tel" required placeholder="08X-XXX-XXXX"></label><label>ระดับชั้น <b>*</b><select name="grade" required><option value="" disabled selected>เลือกระดับชั้น</option><option>ม.1</option><option>ม.2</option><option>ม.3</option><option>ม.4</option><option>ม.5</option></select></label>
+          </div>
+          <label class="full-label">บทบาทที่สนใจ <b>*</b><select name="role" required><option value="" disabled selected>เลือกสายที่สนใจ</option><option>สายเขียนโปรแกรม (Programmer)</option><option>สายฮาร์ดแวร์และโครงสร้าง (Hardware &amp; Builder)</option><option>สายออกแบบและนำเสนอ (Designer &amp; Presenter)</option></select></label>
+        </fieldset>
+        <fieldset><legend><span class="legend-dot pink">B</span> ข้อมูลผู้ปกครอง</legend>
+          <div class="field-grid"><label>ชื่อผู้ปกครอง <b>*</b><input name="guardianFirstName" autocomplete="off" required placeholder="ชื่อผู้ปกครอง"></label><label>นามสกุล <b>*</b><input name="guardianLastName" autocomplete="off" required placeholder="นามสกุล"></label><label class="full-label">เบอร์โทรศัพท์ผู้ปกครอง <b>*</b><input name="guardianPhone" inputmode="tel" autocomplete="tel" required placeholder="08X-XXX-XXXX"></label></div>
+          <div class="signature-block"><div class="signature-title"><div><strong>ลายเซ็นผู้ปกครอง</strong><span>กรุณาลงชื่อเพื่อรับทราบการสมัคร</span></div><button type="button" id="clear-signature" class="text-button">ล้างลายเซ็น</button></div><div class="canvas-wrap"><canvas id="signature-pad" aria-label="พื้นที่ลงลายเซ็นผู้ปกครอง"></canvas><span class="sign-hint" id="sign-hint">ลงชื่อในช่องนี้</span></div></div>
+        </fieldset>
+        <p class="consent-note">เมื่อกดส่งใบสมัคร ผู้ปกครองรับทราบรายละเอียดและแนวทางการคัดเลือกชมรมตามที่แสดงด้านบน</p>
+        <div class="form-actions"><button class="submit-button" type="submit"><span>ส่งใบสมัคร</span><span aria-hidden="true">✦</span></button><button class="print-button" type="button" id="print-button" disabled>พิมพ์ใบรับทราบ / บันทึก PDF</button></div>
+        <p class="status" id="status-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <footer>สร้างด้วยความตั้งใจของทีม HRN ROBOTICS <span>✦</span></footer>
+  </main>
+
+  <section class="print-sheet" id="print-sheet" aria-label="แบบรับทราบการสมัคร">
+    <div class="print-school">โรงเรียนมหาไถ่ศึกษาภาคตะวันออกเฉียงเหนือ</div>
+    <h1>ใบสมัครและหนังสือรับทราบการสมัคร</h1>
+    <h2>ชมรมหุ่นยนต์ HRN ROBOTICS 2027</h2>
+    <div class="print-rule"></div>
+    <p class="print-intro">ข้าพเจ้า <strong id="p-guardian">________________________________</strong> ผู้ปกครองของนักเรียน <strong id="p-student">________________________________</strong> ชั้น <strong id="p-grade">________</strong></p>
+    <p>ได้รับทราบเรื่องการสมัครเข้าชมรมหุ่นยนต์ HRN ROBOTICS และรายละเอียดการคัดเลือกแล้ว โดยนักเรียนสนใจบทบาท <strong id="p-role">________________________________</strong></p>
+    <p>ข้าพเจ้ารับทราบคุณสมบัติของผู้สมัคร กำหนดการสัมภาษณ์ และแนวทางการคัดเลือก ซึ่งประกอบด้วยการสอบปฏิบัติสั้น ๆ และการสัมภาษณ์ เพื่อพิจารณาทัศนคติและความพร้อมด้านเวลา</p>
+    <div class="print-details"><div><b>ผู้สมัคร</b><span id="p-student-phone">_________________________</span></div><div><b>ผู้ปกครอง</b><span id="p-guardian-phone">_________________________</span></div><div><b>กำหนดสัมภาษณ์</b><span>21 ธันวาคม 2569 เวลา 10:10–12:00 น.</span></div></div>
+    <div class="print-signature-row"><div><p>ลงชื่อผู้ปกครอง</p><img id="p-signature" alt="ลายเซ็นผู้ปกครอง"><div class="print-line">(<span id="p-guardian-sign">ชื่อผู้ปกครอง</span>)</div><small>ผู้ปกครองผู้ลงนามรับทราบ</small></div><div class="print-date">วันที่ ______ / ______ / ______</div></div>
+    <div class="print-bottom">เอกสารรับทราบการสมัครชมรมหุ่นยนต์ HRN ROBOTICS · ปีการศึกษา 2569</div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
