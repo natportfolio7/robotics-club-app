@@ -12,3 +12,13 @@ CREATE TABLE IF NOT EXISTS applications (
   submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT phone_digits CHECK (student_phone ~ '^[0-9+() -]{8,20}$' AND guardian_phone ~ '^[0-9+() -]{8,20}$')
 );
+
+-- Add the new fields to existing databases as well.
+ALTER TABLE applications
+  ADD COLUMN IF NOT EXISTS class_room TEXT,
+  ADD COLUMN IF NOT EXISTS guardian_relationship TEXT,
+  ADD COLUMN IF NOT EXISTS relationship_other TEXT,
+  ADD COLUMN IF NOT EXISTS robotics_experience TEXT,
+  ADD COLUMN IF NOT EXISTS practice_availability TEXT,
+  ADD COLUMN IF NOT EXISTS programming_tools TEXT[] NOT NULL DEFAULT '{}',
+  ADD COLUMN IF NOT EXISTS programming_other TEXT;

@@ -42,11 +42,34 @@
         <fieldset><legend><span class="legend-dot">A</span> ข้อมูลนักเรียน</legend>
           <div class="field-grid"><label>ชื่อ <b>*</b><input name="studentFirstName" autocomplete="given-name" required placeholder="เช่น กัญพัทร"></label><label>นามสกุล <b>*</b><input name="studentLastName" autocomplete="family-name" required placeholder="เช่น ใจเพียร"></label>
             <label>เบอร์โทรศัพท์ <b>*</b><input name="studentPhone" inputmode="tel" autocomplete="tel" required placeholder="08X-XXX-XXXX"></label><label>ระดับชั้น <b>*</b><select name="grade" required><option value="" disabled selected>เลือกระดับชั้น</option><option>ม.1</option><option>ม.2</option><option>ม.3</option><option>ม.4</option><option>ม.5</option></select></label>
+            <label>ห้องเรียน <b>*</b><input name="classRoom" required maxlength="20" placeholder="เช่น 3 สำหรับ ม.2/3"></label>
           </div>
           <label class="full-label">บทบาทที่สนใจ <b>*</b><select name="role" required><option value="" disabled selected>เลือกสายที่สนใจ</option><option>สายเขียนโปรแกรม (Programmer)</option><option>สายฮาร์ดแวร์และโครงสร้าง (Hardware &amp; Builder)</option><option>สายออกแบบและนำเสนอ (Designer &amp; Presenter)</option></select></label>
+          <div class="field-grid extra-fields">
+            <label>ประสบการณ์หุ่นยนต์ <b>*</b><select name="roboticsExperience" required><option value="" disabled selected>เลือกระดับประสบการณ์</option><option>ยังไม่มีประสบการณ์</option><option>เคยเรียนเบื้องต้น</option><option>เคยทำโครงงาน</option><option>เคยแข่งขัน</option></select></label>
+            <label>ความพร้อมฝึกซ้อม <b>*</b><select name="practiceAvailability" required><option value="" disabled selected>เลือกความพร้อม</option><option>พร้อมทุกครั้ง</option><option>พร้อมบางครั้ง</option><option>ต้องพูดคุยเพิ่มเติม</option></select></label>
+          </div>
+          <fieldset class="choice-group"><legend>ภาษาและเครื่องมือที่เคยเขียนโปรแกรม <b>*</b></legend><p class="field-help">เลือกได้มากกว่า 1 ข้อ</p>
+            <div class="choice-grid">
+              <label class="choice"><input type="checkbox" name="programmingTools" value="Scratch"> Scratch</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="Python"> Python</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="Arduino (C/C++)"> Arduino (C/C++)</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="micro:bit / MakeCode"> micro:bit / MakeCode</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="LEGO SPIKE"> LEGO SPIKE</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="MIT App Inventor"> MIT App Inventor</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="C / C++"> C / C++</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="Java"> Java</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="JavaScript"> JavaScript</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="อื่น ๆ"> อื่น ๆ</label>
+              <label class="choice"><input type="checkbox" name="programmingTools" value="ไม่เคยเขียนโปรแกรม"> ไม่เคยเขียนโปรแกรม</label>
+            </div>
+            <label class="full-label" id="programming-other-label" hidden>ระบุภาษาอื่น ๆ <b>*</b><input name="programmingOther" maxlength="100" placeholder="ระบุภาษา/เครื่องมือ"></label>
+          </fieldset>
         </fieldset>
         <fieldset><legend><span class="legend-dot pink">B</span> ข้อมูลผู้ปกครอง</legend>
           <div class="field-grid"><label>ชื่อผู้ปกครอง <b>*</b><input name="guardianFirstName" autocomplete="off" required placeholder="ชื่อผู้ปกครอง"></label><label>นามสกุล <b>*</b><input name="guardianLastName" autocomplete="off" required placeholder="นามสกุล"></label><label class="full-label">เบอร์โทรศัพท์ผู้ปกครอง <b>*</b><input name="guardianPhone" inputmode="tel" autocomplete="tel" required placeholder="08X-XXX-XXXX"></label></div>
+          <label class="full-label">ความสัมพันธ์กับนักเรียน <b>*</b><select name="guardianRelationship" required><option value="" disabled selected>เลือกความสัมพันธ์</option><option>บิดา</option><option>มารดา</option><option>ผู้ปกครองตามกฎหมาย</option><option>อื่น ๆ</option></select></label>
+          <label class="full-label" id="relationship-other-label" hidden>ระบุความสัมพันธ์ <b>*</b><input name="relationshipOther" maxlength="100" placeholder="เช่น คุณยาย"></label>
           <div class="signature-block"><div class="signature-title"><div><strong>ลายเซ็นผู้ปกครอง</strong><span>กรุณาลงชื่อเพื่อรับทราบการสมัคร</span></div><button type="button" id="clear-signature" class="text-button">ล้างลายเซ็น</button></div><div class="canvas-wrap"><canvas id="signature-pad" aria-label="พื้นที่ลงลายเซ็นผู้ปกครอง"></canvas><span class="sign-hint" id="sign-hint">ลงชื่อในช่องนี้</span></div></div>
         </fieldset>
         <p class="consent-note">เมื่อกดส่งใบสมัคร ผู้ปกครองรับทราบรายละเอียดและแนวทางการคัดเลือกชมรมตามที่แสดงด้านบน</p>
@@ -65,7 +88,7 @@
     <p class="print-intro">ข้าพเจ้า <strong id="p-guardian">________________________________</strong> ผู้ปกครองของนักเรียน <strong id="p-student">________________________________</strong> ชั้น <strong id="p-grade">________</strong></p>
     <p>ได้รับทราบเรื่องการสมัครเข้าชมรมหุ่นยนต์ HRN ROBOTICS และรายละเอียดการคัดเลือกแล้ว โดยนักเรียนสนใจบทบาท <strong id="p-role">________________________________</strong></p>
     <p>ข้าพเจ้ารับทราบคุณสมบัติของผู้สมัคร กำหนดการสัมภาษณ์ และแนวทางการคัดเลือก ซึ่งประกอบด้วยการสอบปฏิบัติสั้น ๆ และการสัมภาษณ์ เพื่อพิจารณาทัศนคติและความพร้อมด้านเวลา</p>
-    <div class="print-details"><div><b>ผู้สมัคร</b><span id="p-student-phone">_________________________</span></div><div><b>ผู้ปกครอง</b><span id="p-guardian-phone">_________________________</span></div><div><b>กำหนดสัมภาษณ์</b><span>21 ธันวาคม 2569 เวลา 10:10–12:00 น.</span></div></div>
+    <div class="print-details"><div><b>โทร. ผู้สมัคร</b><span id="p-student-phone">_________________________</span></div><div><b>โทร. ผู้ปกครอง</b><span id="p-guardian-phone">_________________________</span></div><div><b>ความสัมพันธ์</b><span id="p-relationship"></span></div><div><b>ประสบการณ์</b><span id="p-experience"></span></div><div><b>ฝึกซ้อม</b><span id="p-availability"></span></div><div><b>ภาษา/เครื่องมือ</b><span id="p-tools"></span></div><div><b>กำหนดสัมภาษณ์</b><span>21 ธันวาคม 2569 เวลา 10:10–12:00 น.</span></div></div>
     <div class="print-signature-row"><div><p>ลงชื่อผู้ปกครอง</p><img id="p-signature" alt="ลายเซ็นผู้ปกครอง"><div class="print-line">(<span id="p-guardian-sign">ชื่อผู้ปกครอง</span>)</div><small>ผู้ปกครองผู้ลงนามรับทราบ</small></div><div class="print-date">วันที่ ______ / ______ / ______</div></div>
     <div class="print-bottom">เอกสารรับทราบการสมัครชมรมหุ่นยนต์ HRN ROBOTICS · ปีการศึกษา 2569</div>
   </section>

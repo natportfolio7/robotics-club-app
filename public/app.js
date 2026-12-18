@@ -8,6 +8,34 @@ let drawing = false;
 let hasSignature = false;
 let saved = false;
 
+const toolChoices = [...form.querySelectorAll('[name="programmingTools"]')];
+const toolOther = form.elements.programmingOther;
+const relationship = form.elements.guardianRelationship;
+const relationshipOther = form.elements.relationshipOther;
+
+function updateChoiceFields() {
+  const tools = toolChoices.filter(choice => choice.checked).map(choice => choice.value);
+  const needsToolOther = tools.includes('อื่น ๆ');
+  const needsRelationshipOther = relationship.value === 'อื่น ๆ';
+  document.querySelector('#programming-other-label').hidden = !needsToolOther;
+  document.querySelector('#relationship-other-label').hidden = !needsRelationshipOther;
+  toolOther.required = needsToolOther;
+  relationshipOther.required = needsRelationshipOther;
+  if (!needsToolOther) toolOther.value = '';
+  if (!needsRelationshipOther) relationshipOther.value = '';
+  toolChoices[0].setCustomValidity(tools.length ? '' : 'กรุณาเลือกภาษาและเครื่องมืออย่างน้อย 1 ข้อ');
+}
+toolChoices.forEach(choice => choice.addEventListener('change', () => {
+  if (choice.checked) {
+    toolChoices.forEach(other => {
+      if (other !== choice && (choice.value === 'ไม่เคยเขียนโปรแกรม' || other.value === 'ไม่เคยเขียนโปรแกรม')) other.checked = false;
+    });
+  }
+  updateChoiceFields();
+}));
+relationship.addEventListener('change', updateChoiceFields);
+updateChoiceFields();
+
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
@@ -53,10 +81,14 @@ function updatePrintDocument(data) {
   const guardian = `${data.guardianFirstName} ${data.guardianLastName}`;
   document.querySelector('#p-student').textContent = student;
   document.querySelector('#p-guardian').textContent = guardian;
-  document.querySelector('#p-grade').textContent = data.grade;
+  document.querySelector('#p-grade').textContent = `${data.grade}/${data.classRoom}`;
   document.querySelector('#p-role').textContent = data.role;
   document.querySelector('#p-student-phone').textContent = data.studentPhone;
   document.querySelector('#p-guardian-phone').textContent = data.guardianPhone;
+  document.querySelector('#p-relationship').textContent = data.guardianRelationship === 'อื่น ๆ' ? data.relationshipOther : data.guardianRelationship;
+  document.querySelector('#p-experience').textContent = data.roboticsExperience;
+  document.querySelector('#p-availability').textContent = data.practiceAvailability;
+  document.querySelector('#p-tools').textContent = data.programmingTools.map(tool => tool === 'อื่น ๆ' ? data.programmingOther : tool).join(', ');
   document.querySelector('#p-guardian-sign').textContent = guardian;
   document.querySelector('#p-signature').src = data.signature;
 }
@@ -66,6 +98,7 @@ form.addEventListener('submit', async event => {
   if (!hasSignature) { status.classList.add('error'); status.textContent = 'กรุณาให้ผู้ปกครองลงชื่อในช่องลายเซ็น'; return; }
   const fd = new FormData(form);
   const data = Object.fromEntries(fd.entries());
+  data.programmingTools = fd.getAll('programmingTools');
   data.signature = canvas.toDataURL('image/png');
   const button = form.querySelector('.submit-button'); button.disabled = true;
   try {
